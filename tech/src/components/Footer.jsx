@@ -55,9 +55,9 @@ export default function Footer() {
           <a href="#portfolio" onClick={(e) => handleLinkClick(e, '#portfolio')} className="text-sm md:text-xs font-semibold text-neutral-400 hover:text-white transition-colors duration-200">
             Portfolio
           </a>
-          <a href="#testimonials" onClick={(e) => handleLinkClick(e, '#testimonials')} className="text-sm md:text-xs font-semibold text-neutral-400 hover:text-white transition-colors duration-200">
+          {/* <a href="#testimonials" onClick={(e) => handleLinkClick(e, '#testimonials')} className="text-sm md:text-xs font-semibold text-neutral-400 hover:text-white transition-colors duration-200">
             Testimonials
-          </a>
+          </a> */}
         </div>
 
         {/* Right Side - Socials & Copyright */}

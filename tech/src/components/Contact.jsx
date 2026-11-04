@@ -48,14 +48,14 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 bg-[#0F0F10] relative z-10 overflow-hidden">
+    <section id="contact" className="pt-20 pb-32 md:pt-24 md:pb-36 bg-[#0F0F10] relative z-10 overflow-hidden">
 
       {/* Ambient glowing wash shape */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-red/5 rounded-full blur-[130px] pointer-events-none z-0" />
 
       {/* Ghost number background */}
       <div className="absolute top-8 left-6 md:left-16 text-[180px] md:text-[240px] font-display font-bold text-white/[0.02] leading-none select-none pointer-events-none z-0">
-        05
+        04
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">

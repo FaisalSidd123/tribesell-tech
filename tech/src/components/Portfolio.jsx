@@ -449,7 +449,7 @@ export default function Portfolio() {
       : projectsData.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="portfolio" className="py-24 md:py-32 bg-[#0F0F10] relative z-10 overflow-hidden">
+    <section id="portfolio" className="pt-24 pb-20 md:pt-32 md:pb-24 bg-[#0F0F10] relative z-10 overflow-hidden">
       {/* Ambient glowing wash shape */}
       <div className="absolute top-1/2 left-1/3 w-[600px] h-[600px] bg-brand-red/5 rounded-full blur-[130px] pointer-events-none z-0" />
 

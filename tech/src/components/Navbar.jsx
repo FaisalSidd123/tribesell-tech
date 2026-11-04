@@ -21,7 +21,7 @@ export default function Navbar({ theme = 'light' }) {
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
     { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Testimonials', href: '#testimonials' },
+    // { name: 'Testimonials', href: '#testimonials' },
   ];
 
   const handleLinkClick = (e, href) => {

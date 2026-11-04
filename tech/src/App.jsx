@@ -12,7 +12,7 @@ import Services from './components/Services';
 import Process from './components/Process';
 import Portfolio from './components/Portfolio';
 
-import Testimonials from './components/Testimonials';
+// import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -140,16 +140,19 @@ export default function App() {
         <Portfolio />
       </div>
 
-      {/* ── Divider: Dark → Light ── */}
+      {/* ── Testimonials Section (Commented out for now) ── */}
+      {/*
       <div className="h-24 bg-gradient-to-b from-[#0F0F10] via-[#0F0F10]/60 to-[#FAFAF9]" />
-
-      {/* Testimonials Section */}
       <div className="section-light">
         <Testimonials />
       </div>
-
-      {/* ── Divider: Light → Dark ── */}
       <div className="h-24 bg-gradient-to-b from-[#FAFAF9] via-[#FAFAF9]/60 to-[#0F0F10]" />
+      */}
+
+      {/* ── Subtle Divider between Portfolio & Contact ── */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 bg-[#0F0F10]">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      </div>
 
       {/* Contact Section (Dark Theme) */}
       <div className="section-dark">
