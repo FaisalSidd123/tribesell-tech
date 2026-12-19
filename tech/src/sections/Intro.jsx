@@ -159,8 +159,8 @@ export default function Intro({ onComplete }) {
     );
     tl.fromTo(
       line2Ref.current,
-      { opacity: 0, letterSpacing: '0.2em' },
-      { opacity: 1, letterSpacing: '-0.03em', duration: 0.42, ease: 'power2.out' },
+      { opacity: 0, letterSpacing: '0.12em' },
+      { opacity: 1, letterSpacing: '-0.02em', duration: 0.42, ease: 'power2.out' },
       1.42
     );
     if (underlineRef.current) {
@@ -286,13 +286,13 @@ export default function Intro({ onComplete }) {
       {/* Tagline under the logo */}
       <div
         ref={taglineWrapRef}
-        className="mt-7 text-center relative z-10 px-6"
+        className="mt-8 text-center relative z-10 px-6"
       >
-        <div className="font-display font-black text-[clamp(40px,6vw,80px)] leading-[1.02] text-[#0E1217]">
+        <div className="font-display font-bold text-[clamp(30px,4.2vw,52px)] leading-[1.12] text-[#0E1217]">
           <span className="block overflow-hidden pb-1">
             <span
               ref={line1Ref}
-              className="block tracking-[-0.03em]"
+              className="block tracking-[-0.02em]"
               style={{ opacity: reduced ? 1 : 0 }}
             >
               Your Dealership.
@@ -303,22 +303,22 @@ export default function Intro({ onComplete }) {
             className="relative inline-block mt-1"
             style={{
               opacity: reduced ? 1 : 0,
-              letterSpacing: reduced ? '-0.03em' : '0.2em',
+              letterSpacing: reduced ? '-0.02em' : '0.12em',
             }}
           >
             Simplified.
             <svg
-              viewBox="0 0 280 20"
+              viewBox="0 0 280 14"
               preserveAspectRatio="none"
               aria-hidden="true"
-              className="w-full h-[12px] -mt-1 block"
+              className="w-full h-[8px] mt-1 block"
             >
               <path
                 ref={underlineRef}
-                d="M4 13 C 76 5, 196 5, 276 12"
+                d="M4 9 C 76 4, 196 4, 276 8"
                 fill="none"
                 stroke="#D7263D"
-                strokeWidth="6"
+                strokeWidth="3"
                 strokeLinecap="round"
               />
             </svg>
