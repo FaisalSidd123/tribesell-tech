@@ -50,26 +50,26 @@ export default function ServicesBento() {
             {
               title: 'Web Development',
               desc: 'Fast, modern, SEO ready websites and web platforms.',
-              img: '/the_lawyers.png',
+              img: '/portfolio_web.png',
               alt: 'Web development screenshot',
             },
             {
               title: 'Mobile Apps',
               desc: 'Native and cross-platform apps for iOS and Android.',
-              img: '/pizza arbish.png',
-              alt: 'Mobile app ordering screenshot',
+              img: '/portfolio_mobile.png',
+              alt: 'Mobile app interface screenshot',
             },
             {
               title: 'Brand & UI Design',
               desc: 'Clean identities and interfaces people enjoy using.',
-              img: '/OptiManage.PNG',
+              img: '/portfolio_design.png',
               alt: 'Brand and UI design screenshot',
             },
             {
               title: 'Digital Marketing',
               desc: 'Campaigns that bring real leads, not just likes.',
-              img: '/Urban Edge.png',
-              alt: 'Digital marketing showcase',
+              img: '/hero_dashboard.png',
+              alt: 'Digital marketing analytics dashboard',
             },
           ].map((tile) => (
             <article
