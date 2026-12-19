@@ -1,168 +1,119 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Import Custom components
-import Loader from './components/Loader';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import TrustStrip from './components/TrustStrip';
-import Services from './components/Services';
-import Process from './components/Process';
-import Portfolio from './components/Portfolio';
+import { WhatsAppFloat } from './components/ui/WhatsAppFloat';
+import { StickyMobileCTA } from './components/ui/StickyMobileCTA';
 
-// import Testimonials from './components/Testimonials';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import Intro from './sections/Intro';
+import Navbar from './sections/Navbar';
+import Hero from './sections/Hero';
+import StatsMarqueeStrip from './sections/StatsMarqueeStrip';
+import PainPoints from './sections/PainPoints';
+import CinematicScene from './sections/CinematicScene';
+import FlagshipSystem from './sections/FlagshipSystem';
+import AutomationFlow from './sections/AutomationFlow';
+import SimplifiedPromise from './sections/SimplifiedPromise';
+import DealerWebsites from './sections/DealerWebsites';
+import ServicesBento from './sections/ServicesBento';
+import ProcessRoad from './sections/ProcessRoad';
+import Portfolio from './sections/Portfolio';
+import DemoOffer from './sections/DemoOffer';
+import FAQ from './sections/FAQ';
+import Contact from './sections/Contact';
+import Footer from './sections/Footer';
+import { useReducedMotionPref } from './animations/scrollHelpers';
 
-// Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [startHero, setStartHero] = useState(false);
-  const [navTheme, setNavTheme] = useState('light');
+  const reduced = useReducedMotionPref();
 
   useEffect(() => {
-    // Only initialize scroll engines and markers after the loader is completed
-    if (isLoading) return;
+    if (reduced) return;
 
-    // Initialize Lenis smooth scroll
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
+      lerp: 0.1,
       smoothWheel: true,
-      smoothTouch: true, // Enables smooth scroll on mobile/touch devices
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
+      syncTouch: false,
     });
 
-    // Update ScrollTrigger on Lenis scroll
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
-    // Sync Lenis with GSAP Ticker
-    const tickerUpdate = (time) => {
+    const tickerFn = (time) => {
       lenis.raf(time * 1000);
     };
-    gsap.ticker.add(tickerUpdate);
-
-    // Disable lag smoothing to prevent jerks
+    gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    // Dynamic Navbar Theme Detection using ScrollTrigger markers
-    const lights = document.querySelectorAll('.section-light');
-    const darks = document.querySelectorAll('.section-dark');
-    const scrollTriggers = [];
+    const refresh = () => ScrollTrigger.refresh();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refresh);
+    }
+    window.addEventListener('load', refresh);
 
-    lights.forEach((section) => {
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top 72px',
-        end: 'bottom 72px',
-        onToggle: (self) => {
-          if (self.isActive) {
-            setNavTheme('light');
-          }
-        },
-      });
-      scrollTriggers.push(trigger);
-    });
-
-    darks.forEach((section) => {
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top 72px',
-        end: 'bottom 72px',
-        onToggle: (self) => {
-          if (self.isActive) {
-            setNavTheme('dark');
-          }
-        },
-      });
-      scrollTriggers.push(trigger);
-    });
-
-    // Clean up scroll bindings
     return () => {
+      window.removeEventListener('load', refresh);
+      gsap.ticker.remove(tickerFn);
       lenis.destroy();
-      gsap.ticker.remove(tickerUpdate);
-      scrollTriggers.forEach((trigger) => trigger.kill());
+      delete window.__lenis;
+      ScrollTrigger.getAll().forEach((st) => st.kill());
     };
-  }, [isLoading]);
+  }, [reduced]);
 
   return (
-    <div className="w-full min-h-screen bg-[#FAFAF9] text-[#0F0F0F] relative selection:bg-brand-red/10 selection:text-brand-red">
-      {/* Intro Loader Animation Overlay */}
-      {isLoading && (
-        <Loader
-          onExitStart={() => setStartHero(true)}
-          onComplete={() => setIsLoading(false)}
-        />
-      )}
+    <div className="min-h-screen w-full bg-[#F3F4F6] text-[#0E1217] relative overflow-x-clip">
+      <Intro />
+      <Navbar />
 
-      {/* Navigation (Sticky & theme-adapting) */}
-      <Navbar theme={navTheme} />
+      <main>
+        <div data-theme="light">
+          <Hero />
+        </div>
+        <div data-theme="dark">
+          <StatsMarqueeStrip />
+        </div>
+        <div data-theme="light">
+          <PainPoints />
+        </div>
+        <div data-theme="dark">
+          <CinematicScene />
+        </div>
+        <div data-theme="light">
+          <FlagshipSystem />
+        </div>
+        <div data-theme="dark">
+          <AutomationFlow />
+        </div>
+        <SimplifiedPromise />
+        <div data-theme="light">
+          <DealerWebsites />
+        </div>
+        <div data-theme="dark">
+          <ServicesBento />
+        </div>
+        <div data-theme="light">
+          <ProcessRoad />
+        </div>
+        <div data-theme="dark">
+          <Portfolio />
+        </div>
+        <div data-theme="light">
+          <DemoOffer />
+          <FAQ />
+        </div>
+        <div data-theme="dark">
+          <Contact />
+        </div>
+      </main>
 
-      {/* Hero Section */}
-      <div className="section-dark">
-        <Hero start={startHero} />
-      </div>
-
-      {/* Trust Strip */}
-      <div className="section-light">
-        <TrustStrip />
-      </div>
-
-      {/* ── Divider: Light → Dark ── */}
-      <div className="h-24 bg-gradient-to-b from-[#FAFAF9] via-[#FAFAF9]/60 to-[#0F0F10]" />
-
-      {/* Services Section (Dark Theme) */}
-      <div className="section-dark">
-        <Services />
-      </div>
-
-      {/* ── Divider: Dark → Light ── */}
-      <div className="h-24 bg-gradient-to-b from-[#0F0F10] via-[#0F0F10]/60 to-[#FAFAF9]" />
-
-      {/* Process Section */}
-      <div className="section-light">
-        <Process />
-      </div>
-
-      {/* ── Divider: Light → Dark ── */}
-      <div className="h-24 bg-gradient-to-b from-[#FAFAF9] via-[#FAFAF9]/60 to-[#0F0F10]" />
-
-      {/* Portfolio Section (Dark Theme) */}
-      <div className="section-dark">
-        <Portfolio />
-      </div>
-
-      {/* ── Testimonials Section (Commented out for now) ── */}
-      {/*
-      <div className="h-24 bg-gradient-to-b from-[#0F0F10] via-[#0F0F10]/60 to-[#FAFAF9]" />
-      <div className="section-light">
-        <Testimonials />
-      </div>
-      <div className="h-24 bg-gradient-to-b from-[#FAFAF9] via-[#FAFAF9]/60 to-[#0F0F10]" />
-      */}
-
-      {/* ── Subtle Divider between Portfolio & Contact ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 bg-[#0F0F10]">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      </div>
-
-      {/* Contact Section (Dark Theme) */}
-      <div className="section-dark">
-        <Contact />
-      </div>
-
-      {/* Footer Section (Dark Theme) */}
-      <div className="section-dark">
+      <div data-theme="dark">
         <Footer />
       </div>
+      <WhatsAppFloat />
+      <StickyMobileCTA />
     </div>
   );
 }

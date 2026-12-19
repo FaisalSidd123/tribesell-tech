@@ -1,118 +1,270 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Poppins', sans-serif;
-  --font-display: 'Poppins', sans-serif;
-  
-  /* TribeSell Brand Palette */
-  --color-brand-red: #E14D45;
-  --color-brand-navy: #1A2942;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Satoshi', 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* v3 Graphite + Paper Palette */
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F3F4F6;
+  --color-paper-3: #E9ECF0;
+  --color-line-light: #E3E6EA;
+
+  --color-graphite-900: #0D1014;
+  --color-graphite-800: #15191F;
+  --color-graphite-700: #20252D;
+  --color-graphite-600: #2E3540;
+
+  --color-ink: #0E1217;
+  --color-ink-2: #353C47;
+  --color-muted-light: #626B78;
+  --color-on-dark: #F2F4F7;
+  --color-on-dark-2: #B7BEC9;
+
+  --color-red-brand: #D7263D;
+  --color-red-hover: #BC1E33;
+  --color-red-tint: #FCE9EC;
+  --color-teal-brand: #1F6F8B;
+  --color-teal-bright: #4FA6C4;
+  --color-teal-tint: #E6F1F5;
 }
 
-/* Typography refinements using Poppins font everywhere */
+:root {
+  /* Light */
+  --paper: #FFFFFF;
+  --paper-2: #F3F4F6;
+  --paper-3: #E9ECF0;
+  --line-light: #E3E6EA;
+
+  /* Dark (graphite, automotive, NOT navy) */
+  --graphite-900: #0D1014;
+  --graphite-800: #15191F;
+  --graphite-700: #20252D;
+  --graphite-600: #2E3540;
+
+  /* Text */
+  --ink: #0E1217;
+  --ink-2: #353C47;
+  --muted-light: #626B78;
+  --on-dark: #F2F4F7;
+  --on-dark-2: #B7BEC9;
+
+  /* Accents */
+  --red: #D7263D;
+  --red-hover: #BC1E33;
+  --red-tint: #FCE9EC;
+  --teal: #1F6F8B;
+  --teal-bright: #4FA6C4;
+  --teal-tint: #E6F1F5;
+
+  /* Status (product UI only) */
+  --available: #16A34A;
+  --reserved: #D97706;
+  --sold: #2563EB;
+  --transit: #7C3AED;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(14, 18, 23, 0.06), 0 16px 40px rgba(14, 18, 23, 0.1);
+  --shadow-float: 0 2px 6px rgba(14, 18, 23, 0.08), 0 30px 70px rgba(14, 18, 23, 0.22);
+}
+
 @layer base {
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif !important;
-    letter-spacing: -0.02em;
+  html {
+    background-color: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 80px;
   }
-  
-  .font-display {
-    font-family: 'Poppins', sans-serif !important;
-    letter-spacing: -0.01em;
-  }
-  
+
   body {
-    font-family: 'Poppins', sans-serif !important;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
   }
 }
 
-/* Custom Scrollbar */
+.tnum {
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAF9;
+  background: var(--paper-2);
 }
 ::-webkit-scrollbar-thumb {
-  background: #E6E6E3;
-  border-radius: 4px;
+  background: #C5CBD4;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D1D1CB;
+  background: var(--muted-light);
 }
 
-/* Lenis smooth scroll overrides */
-html.lenis, html.lenis body {
+::selection {
+  background-color: var(--teal-tint);
+  color: var(--ink);
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
   height: auto;
 }
-
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-
 .lenis.lenis-smooth [data-lenis-prevent] {
   overflow: clip;
 }
-
 .lenis.lenis-stopped {
   overflow: hidden;
 }
 
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Custom selection styling */
-::selection {
-  background-color: rgba(225, 77, 69, 0.15); /* brand-red tint */
-  color: #E14D45;
-}
-
-/* Soft blur wash styling for background blob */
-.blur-wash {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(225, 77, 69, 0.12) 0%, rgba(225, 77, 69, 0) 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Horizontal Timeline Progress styles */
-.progress-bar-container {
+/* Nav sliding underline */
+.nav-link-underline {
   position: relative;
-  width: 100%;
-  height: 2px;
-  background-color: #E6E6E3;
 }
-
-.progress-bar-fill {
+.nav-link-underline::after {
+  content: '';
   position: absolute;
-  top: 0;
   left: 0;
-  height: 100%;
-  background-color: #E14D45;
-  width: 0%;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
 }
 
-/* Infinite Marquee Scroll */
-@keyframes marquee {
+/* Single showroom studio light sweep across hero photo */
+@keyframes lightSweepOnce {
   0% {
-    transform: translateX(0);
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.7;
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+    opacity: 0;
   }
 }
 
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+.hero-light-sweep {
+  animation: lightSweepOnce 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s 1 both;
 }
 
-.animate-marquee:hover {
+/* Marquee */
+@keyframes marqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee-left {
+  animation: marqueeLeft 34s linear infinite;
+}
+.marquee-wrap:hover .animate-marquee-left {
   animation-play-state: paused;
+}
+
+/* Glassmorphism navbar surface with graceful fallback */
+.nav-glass-light {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(14, 18, 23, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(14, 18, 23, 0.06),
+    0 8px 30px rgba(14, 18, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-glass-light {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+  }
+}
+
+.nav-glass-dark {
+  background: rgba(13, 16, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-glass-dark {
+    background: rgba(13, 16, 20, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+  }
+}
+
+.nav-mega-glass {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 0 0 1px rgba(14, 18, 23, 0.06),
+    0 30px 70px rgba(14, 18, 23, 0.22);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-mega-glass {
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
+
+.nav-mobile-glass {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-mobile-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .hero-light-sweep {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }

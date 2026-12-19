@@ -1,0 +1,17 @@
+<svg viewBox="40 25 520 560" xmlns="http://www.w3.org/2000/svg" aria-label="TribeSell Tech">
+  <defs>
+    <linearGradient id="lr" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="60" y2="320">
+      <stop offset="0" stop-color="#D71A3D"/>
+      <stop offset="1" stop-color="#EA4A5E"/>
+    </linearGradient>
+    <linearGradient id="lb" gradientUnits="userSpaceOnUse" x1="181" y1="107" x2="-139" y2="427">
+      <stop offset="0" stop-color="#23718F"/>
+      <stop offset="1" stop-color="#1A455E"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(148 128) rotate(-17.4)">
+    <rect width="320" height="320" fill="url(#lr)"/>
+    <rect x="-139" y="107" width="320" height="320" fill="url(#lb)"/>
+    <rect y="222" width="320" height="98" fill="url(#lr)"/>
+  </g>
+</svg>
