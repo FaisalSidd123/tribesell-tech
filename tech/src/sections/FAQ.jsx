@@ -35,7 +35,7 @@ export default function FAQ() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors"
+              className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm font-semibold transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4" />
               WhatsApp us

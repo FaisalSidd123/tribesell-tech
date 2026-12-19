@@ -95,7 +95,7 @@ export default function Contact() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[15px] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-semibold text-[15px] transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4" />
             Message us on WhatsApp

@@ -35,7 +35,7 @@ export function WhatsAppFloat() {
             rel="noopener noreferrer"
             aria-label="Chat with TribeSell Tech on WhatsApp"
             style={{ boxShadow: 'var(--shadow-md)' }}
-            className="w-13 h-13 md:w-14 md:h-14 rounded-full bg-[#15803D] hover:bg-[#166534] text-white flex items-center justify-center transition-colors"
+            className="w-13 h-13 md:w-14 md:h-14 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white flex items-center justify-center transition-colors"
           >
             <WhatsAppIcon className="w-6 h-6 md:w-7 md:h-7" />
           </a>

@@ -687,7 +687,7 @@ export default function Navbar() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`w-full min-h-[52px] rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors ${FOCUS_RING}`}
+                className={`w-full min-h-[52px] rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors ${FOCUS_RING}`}
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 <span>Chat on WhatsApp</span>

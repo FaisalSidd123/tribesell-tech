@@ -3,9 +3,7 @@ import { useInView } from 'framer-motion';
 import { useReducedMotionPref } from '../animations/scrollHelpers';
 
 const STATS = [
-  { value: 50, suffix: '+', label: 'Projects delivered' },
   { value: 4, suffix: '', label: 'Disciplines in-house' },
-  { value: 3, suffix: '', label: 'Markets served (Jamaica, Caribbean, US)' },
   { value: 1, suffix: '', label: 'System for your whole dealership' },
 ];
 
@@ -47,7 +45,7 @@ function CountStat({ value, suffix, label }) {
   }, [inView, reduced, value]);
 
   return (
-    <div ref={ref} className="py-2 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+    <div ref={ref} className="py-2 sm:px-8">
       <p className="font-display font-bold text-[40px] lg:text-[44px] leading-none text-[#F2F4F7] tnum">
         {reduced ? value : n}
         <span className="text-[#4FA6C4]">{suffix}</span>
@@ -64,7 +62,7 @@ export default function StatsMarqueeStrip() {
       className="bg-[#0D1014] text-[#F2F4F7] py-12 pb-16"
     >
       <div className="max-w-[1240px] mx-auto px-5 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#20252D] pb-10 border-b border-[#20252D]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 max-w-[680px] mx-auto gap-6 sm:gap-0 sm:divide-x sm:divide-[#20252D] pb-10 border-b border-[#20252D] text-center">
           {STATS.map((s) => (
             <CountStat key={s.label} {...s} />
           ))}

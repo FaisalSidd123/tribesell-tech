@@ -222,11 +222,6 @@ export default function Hero() {
         {/* Trust Row */}
         <div className="hero-anim hero-anim-5 flex items-center justify-center gap-6 py-6 border-t border-white/10 w-full max-w-[480px]">
           <div className="flex flex-col items-center">
-            <span className="text-2xl font-bold font-display text-white">50+</span>
-            <span className="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Projects Done</span>
-          </div>
-          <div className="h-10 w-px bg-white/10"></div>
-          <div className="flex flex-col items-center">
             <span className="text-2xl font-bold font-display text-white">4</span>
             <span className="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Disciplines</span>
           </div>
